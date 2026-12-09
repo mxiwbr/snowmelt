@@ -1,10 +1,12 @@
-package com.github.mxiwbr.template.config;
+package com.github.mxiwbr.snowmelt.config;
 
-import com.github.mxiwbr.template.Template;
-import com.github.mxiwbr.template.exceptions.ConfigLoadingException;
+import com.github.mxiwbr.snowmelt.SnowMelt;
+import com.github.mxiwbr.snowmelt.exceptions.ConfigLoadingException;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.configuration.file.FileConfiguration;
+
+import java.util.Set;
 
 @Getter
 public class Config {
@@ -24,7 +26,7 @@ public class Config {
      */
     public Config() {
 
-        final FileConfiguration config = Template.INSTANCE.getConfig();
+        final FileConfiguration config = SnowMelt.INSTANCE.getConfig();
 
         try {
 
@@ -47,13 +49,13 @@ public class Config {
             this.bstatsEnabled = config.getBoolean("bstats.enabled");
 
             this.loadFailed = false;
-            Template.INSTANCE.getLogger().info("Successfully loaded config.yml.");
+            SnowMelt.INSTANCE.getLogger().info("Successfully loaded config.yml.");
 
         // Set to defaults if config couldn't be loaded
         } catch (Exception e) {
 
-            Template.INSTANCE.getLogger().severe("Failed to load config.yml, using default config: " + e.getMessage());
-            Template.INSTANCE.getLogger().severe("If you think that this is a bug, please create an issue: https://github.com/mxiwbr/capture-bioms/issues");
+            SnowMelt.INSTANCE.getLogger().severe("Failed to load config.yml, using default config: " + e.getMessage());
+            SnowMelt.INSTANCE.getLogger().severe("If you think that this is a bug, please create an issue: https://github.com/mxiwbr/capture-bioms/issues");
 
             this.pluginEnabled = true;
             this.enableConsoleLogging = true;
@@ -71,18 +73,18 @@ public class Config {
      */
     public static void resetConfigFile() {
 
-        Template.CONFIG.pluginEnabled = true;
-        Template.CONFIG.enableConsoleLogging = true;
-        Template.CONFIG.enableAdditionalConsoleLogging = false;
-        Template.CONFIG.bstatsEnabled = true;
-        Template.CONFIG.loadFailed = false;
+        SnowMelt.CONFIG.pluginEnabled = true;
+        SnowMelt.CONFIG.enableConsoleLogging = true;
+        SnowMelt.CONFIG.enableAdditionalConsoleLogging = false;
+        SnowMelt.CONFIG.bstatsEnabled = true;
+        SnowMelt.CONFIG.loadFailed = false;
 
-        Template.INSTANCE.getConfig().set("enabled", true);
-        Template.INSTANCE.getConfig().set("console.enable-logging", true);
-        Template.INSTANCE.getConfig().set("console.enable-additional-logging", false);
-        Template.INSTANCE.getConfig().set("bstats.enabled", true);
+        SnowMelt.INSTANCE.getConfig().set("enabled", true);
+        SnowMelt.INSTANCE.getConfig().set("console.enable-logging", true);
+        SnowMelt.INSTANCE.getConfig().set("console.enable-additional-logging", false);
+        SnowMelt.INSTANCE.getConfig().set("bstats.enabled", true);
 
-        Template.INSTANCE.saveConfig();
+        SnowMelt.INSTANCE.saveConfig();
 
     }
 

@@ -1,8 +1,8 @@
-package com.github.mxiwbr.template.registries;
+package com.github.mxiwbr.snowmelt.registries;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.github.mxiwbr.template.Template;
-import com.github.mxiwbr.template.commands.CommandActions;
+import com.github.mxiwbr.snowmelt.SnowMelt;
+import com.github.mxiwbr.snowmelt.commands.CommandActions;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
@@ -12,14 +12,14 @@ public class CommandRegistry {
 
     // Name of the root command /<plugin name from plugin.yml>
     // Whitespaces are removed (can be replaced by other characters)
-    public static final String rootCommandName = Template.pluginName.replace(" ", "").toLowerCase();
+    public static final String rootCommandName = SnowMelt.pluginName.replace(" ", "").toLowerCase();
 
     /**
      * Registers all commands by the plugin
      */
     public static void registerCommands() {
 
-        Template.INSTANCE.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+        SnowMelt.INSTANCE.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
 
             // Root Command /<plugin name from plugin.yml>
             // Whitespaces are replaced by hyphens
@@ -47,10 +47,10 @@ public class CommandRegistry {
                     }));
 
             rootCommand.then(Commands.literal("help")
+                    .requires(src -> src.getSender().isOp())
                     .executes(ctx -> {
 
-                        Player player = (Player) ctx.getSource().getSender();
-                        CommandActions.commandHelp(player);
+                        CommandActions.commandHelp((Player) ctx.getSource().getSender());
                         return 1;
 
                     }));
@@ -58,11 +58,10 @@ public class CommandRegistry {
             // Lets a user get the current plugin version and informs about updates
             rootCommand.then(Commands.literal("version")
                     // require operator permission
-                    .requires(src -> src.getSender() instanceof Player player && player.isOp())
+                    .requires(src -> src.getSender().isOp())
                     .executes(ctx -> {
 
-                        Player player = (Player) ctx.getSource().getSender();
-                        CommandActions.commandVersion(player);
+                        CommandActions.commandVersion((Player) ctx.getSource().getSender());
                         return 1;
 
                     }));
@@ -70,18 +69,17 @@ public class CommandRegistry {
             // Reloads the plugin's config
             rootCommand.then(Commands.literal("reloadconfig")
                     // require operator permission
-                    .requires(src -> src.getSender() instanceof Player player && player.isOp())
+                    .requires(src -> src.getSender().isOp())
                     .executes(ctx -> {
 
-                        Player player = (Player) ctx.getSource().getSender();
-                        CommandActions.commandReloadConfig(player);
+                        CommandActions.commandReloadConfig((Player) ctx.getSource().getSender());
                         return 1;
 
                     }));
 
             rootCommand.then(Commands.literal("resetconfig")
                     // require operator permission
-                    .requires(src -> src.getSender() instanceof Player player && player.isOp())
+                    .requires(src -> src.getSender().isOp())
                     .executes(ctx -> {
 
                         CommandActions.commandResetConfig((Player) ctx.getSource().getSender(), false);
@@ -97,8 +95,21 @@ public class CommandRegistry {
                     )
             );
 
+            LiteralArgumentBuilder<CommandSourceStack> biomeCommand = Commands.literal("biome")
+                    .executes(ctx -> {
+
+                        if (!(ctx.getSource().getSender() instanceof Player player)) {
+                            return 0;
+                        }
+
+                        CommandActions.commandBiome(player);
+                        return 1;
+
+                    });
+
             // register commands
             event.registrar().register(rootCommand.build());
+            event.registrar().register(biomeCommand.build());
 
         });
 

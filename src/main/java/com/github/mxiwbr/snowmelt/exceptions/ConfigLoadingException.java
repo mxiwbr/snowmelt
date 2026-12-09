@@ -1,4 +1,4 @@
-package com.github.mxiwbr.template.exceptions;
+package com.github.mxiwbr.snowmelt.exceptions;
 
 /**
  * Gets thrown if a config value could not be set or found

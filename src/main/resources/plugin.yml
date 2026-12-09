@@ -1,10 +1,10 @@
-name: Template
-# description:
+name: SnowMelt
+description: A PaperMC plugin that lets snow melt in specific biomes.
 author: mxiwbr
-website: https://github.com/mxiwbr/TEMPLATE
+website: https://github.com/mxiwbr/snowmelt
 
-version: '1.0.0-alpha'
-main: com.github.mxiwbr.template.Template
-# Plugin works in 1.21.11 and newer versions
-api-version: '1.21.11'
+version: '1.0.0'
+main: com.github.mxiwbr.snowmelt.SnowMelt
+# Plugin works in 26.3 and newer versions
+api-version: '26.3'
 load: POSTWORLD

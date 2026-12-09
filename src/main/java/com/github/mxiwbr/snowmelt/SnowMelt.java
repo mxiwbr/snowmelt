@@ -1,22 +1,22 @@
-package com.github.mxiwbr.template;
+package com.github.mxiwbr.snowmelt;
 
-import com.github.mxiwbr.template.config.Config;
-import com.github.mxiwbr.template.registries.CommandRegistry;
-import com.github.mxiwbr.template.services.UpdateService;
-import com.github.mxiwbr.template.utils.ConsoleUtils;
+import com.github.mxiwbr.snowmelt.config.Config;
+import com.github.mxiwbr.snowmelt.registries.CommandRegistry;
+import com.github.mxiwbr.snowmelt.services.UpdateService;
+import com.github.mxiwbr.snowmelt.utils.ConsoleUtils;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.logging.Logger;
 
-import static com.github.mxiwbr.template.utils.ConsoleUtils.log;
+import static com.github.mxiwbr.snowmelt.utils.ConsoleUtils.log;
 
-public final class Template extends JavaPlugin {
+public final class SnowMelt extends JavaPlugin {
 
     // Console logger
     public static Logger LOGGER;
 
-    public static Template INSTANCE;
+    public static SnowMelt INSTANCE;
     public static Config CONFIG;
     public static Boolean newVersionAvailable;
 

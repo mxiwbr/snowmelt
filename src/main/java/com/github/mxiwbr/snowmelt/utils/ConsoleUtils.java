@@ -1,6 +1,6 @@
-package com.github.mxiwbr.template.utils;
+package com.github.mxiwbr.snowmelt.utils;
 
-import com.github.mxiwbr.template.Template;
+import com.github.mxiwbr.snowmelt.SnowMelt;
 
 public class ConsoleUtils {
 
@@ -25,28 +25,37 @@ public class ConsoleUtils {
      */
     public static void log(String message, LogType type) {
 
-        if (Template.CONFIG.isEnableConsoleLogging()) {
+        if (SnowMelt.CONFIG.isEnableConsoleLogging()) {
 
             switch (type) {
 
                 case INFO:
-                    Template.LOGGER.info(message);
+                    SnowMelt.LOGGER.info(message);
                     break;
                 case ADDITIONAL_INFO:
-                    if (Template.CONFIG.isEnableAdditionalConsoleLogging()) {
-                        Template.LOGGER.info(message);
+                    if (SnowMelt.CONFIG.isEnableAdditionalConsoleLogging()) {
+                        SnowMelt.LOGGER.info(message);
                     }
                     break;
                 case WARNING:
-                    Template.LOGGER.warning(message);
+                    SnowMelt.LOGGER.warning(message);
                     break;
                 case SEVERE:
-                    Template.LOGGER.severe(message);
+                    SnowMelt.LOGGER.severe(message);
                     break;
 
             }
 
         }
+
+    }
+
+    /**
+     * Sends the "If you think that this is a bug, please create an issue" message in the server console
+     */
+    public static void logCreateIssueMessage(LogType type) {
+
+        log("If you think that this is a bug, please create a GitHub issue: https://github.com/mxiwbr/capture-biomes/issues", type);
 
     }
 
