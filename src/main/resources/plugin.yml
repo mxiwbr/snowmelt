@@ -1,0 +1,10 @@
+name: Template
+# description:
+author: mxiwbr
+website: https://github.com/mxiwbr/TEMPLATE
+
+version: '1.0.0-alpha'
+main: com.github.mxiwbr.template.Template
+# Plugin works in 1.21.11 and newer versions
+api-version: '1.21.11'
+load: POSTWORLD
