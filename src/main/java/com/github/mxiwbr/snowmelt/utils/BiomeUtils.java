@@ -2,6 +2,8 @@ package com.github.mxiwbr.snowmelt.utils;
 
 import org.bukkit.Color;
 
+import java.util.Locale;
+
 public class BiomeUtils {
 
     /**
@@ -59,6 +61,27 @@ public class BiomeUtils {
             default -> null;
 
         });
+
+    }
+
+    /**
+     * Normalizes a biome key from a user input.
+     * @param raw the key as written in the config
+     * @return the normalized key, or null if the input is blank
+     */
+    public static String normalizeBiomeKey(String raw) {
+
+        if (raw == null) {
+            return null;
+        }
+
+        final String trimmed = raw.trim().toLowerCase(Locale.ROOT);
+
+        if (trimmed.isEmpty()) {
+            return null;
+        }
+
+        return trimmed.contains(":") ? trimmed : "minecraft:" + trimmed;
 
     }
 

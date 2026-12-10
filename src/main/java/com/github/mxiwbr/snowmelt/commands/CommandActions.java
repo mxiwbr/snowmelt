@@ -3,6 +3,7 @@ package com.github.mxiwbr.snowmelt.commands;
 import com.github.mxiwbr.snowmelt.SnowMelt;
 import com.github.mxiwbr.snowmelt.config.Config;
 import com.github.mxiwbr.snowmelt.registries.CommandRegistry;
+import com.github.mxiwbr.snowmelt.services.MeltService;
 import com.github.mxiwbr.snowmelt.services.UpdateService;
 import com.github.mxiwbr.snowmelt.utils.BiomeUtils;
 import com.github.mxiwbr.snowmelt.utils.ConsoleUtils;
@@ -38,7 +39,7 @@ public class CommandActions {
     /**
      * A plugin message: prefix + text in the given color (the text itself is not bold)
      */
-    private static Component message(String text, NamedTextColor color) {
+    public static Component message(String text, NamedTextColor color) {
 
         return prefix().append(Component.text(text, color).decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE));
 

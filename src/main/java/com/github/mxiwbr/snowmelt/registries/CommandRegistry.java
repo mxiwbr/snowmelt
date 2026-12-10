@@ -31,7 +31,7 @@ public class CommandRegistry {
                     .requires(src -> src.getSender() instanceof Player player && player.isOp())
                     .executes(ctx -> {
 
-                        CommandActions.commandDisable((Player) ctx.getSource().getSender());
+                        CommandActions.commandDisable(ctx.getSource().getSender());
                         return 1;
 
                     }));
@@ -41,7 +41,7 @@ public class CommandRegistry {
                     .requires(src -> src.getSender() instanceof Player player && player.isOp())
                     .executes(ctx -> {
 
-                        CommandActions.commandEnable((Player) ctx.getSource().getSender());
+                        CommandActions.commandEnable(ctx.getSource().getSender());
                         return 1;
 
                     }));
@@ -50,7 +50,7 @@ public class CommandRegistry {
                     .requires(src -> src.getSender().isOp())
                     .executes(ctx -> {
 
-                        CommandActions.commandHelp((Player) ctx.getSource().getSender());
+                        CommandActions.commandHelp(ctx.getSource().getSender());
                         return 1;
 
                     }));
@@ -61,7 +61,7 @@ public class CommandRegistry {
                     .requires(src -> src.getSender().isOp())
                     .executes(ctx -> {
 
-                        CommandActions.commandVersion((Player) ctx.getSource().getSender());
+                        CommandActions.commandVersion(ctx.getSource().getSender());
                         return 1;
 
                     }));
@@ -72,7 +72,7 @@ public class CommandRegistry {
                     .requires(src -> src.getSender().isOp())
                     .executes(ctx -> {
 
-                        CommandActions.commandReloadConfig((Player) ctx.getSource().getSender());
+                        CommandActions.commandReloadConfig(ctx.getSource().getSender());
                         return 1;
 
                     }));
@@ -82,14 +82,14 @@ public class CommandRegistry {
                     .requires(src -> src.getSender().isOp())
                     .executes(ctx -> {
 
-                        CommandActions.commandResetConfig((Player) ctx.getSource().getSender(), false);
+                        CommandActions.commandResetConfig(ctx.getSource().getSender(), false);
                         return 1;
                     })
 
                     .then(Commands.literal("confirm")
                             .executes(ctx -> {
 
-                                CommandActions.commandResetConfig((Player) ctx.getSource().getSender(), true);
+                                CommandActions.commandResetConfig(ctx.getSource().getSender(), true);
                                 return 1;
                             })
                     )

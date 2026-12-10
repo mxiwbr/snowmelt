@@ -9,13 +9,10 @@ public class ConsoleUtils {
      * INFO, ADDITIONAL_INFO, WARNING, SEVERE
      */
     public enum LogType {
-
         INFO,
-
         ADDITIONAL_INFO,
         WARNING,
         SEVERE,
-
     }
 
     /**

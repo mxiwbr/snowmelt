@@ -2,6 +2,7 @@ package com.github.mxiwbr.snowmelt;
 
 import com.github.mxiwbr.snowmelt.config.Config;
 import com.github.mxiwbr.snowmelt.registries.CommandRegistry;
+import com.github.mxiwbr.snowmelt.services.MeltService;
 import com.github.mxiwbr.snowmelt.services.UpdateService;
 import com.github.mxiwbr.snowmelt.utils.ConsoleUtils;
 import org.bstats.bukkit.Metrics;
@@ -49,7 +50,7 @@ public final class SnowMelt extends JavaPlugin {
 
             try {
 
-                final int bStatsPluginId = 33282;
+                final int bStatsPluginId = 35949;
                 Metrics bStatsMetrics = new Metrics(this, bStatsPluginId);
 
             }
@@ -64,5 +65,13 @@ public final class SnowMelt extends JavaPlugin {
 
         CommandRegistry.registerCommands();
 
+        // Starts the repeating melt task
+        MeltService.start();
+
+    }
+
+    @Override
+    public void onDisable() {
+        MeltService.stop();
     }
 }

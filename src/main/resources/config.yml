@@ -10,25 +10,23 @@ melting:
   # What is allowed to melt
   # Only the topmost block of a column that is open to the sky is ever affected.
   # -----------------------------------------
-  snow-layers: true   # Snow layers (the thin snow that accumulates on roofs/ground): lose one layer per melt, the last layer disappears
-  snow-blocks: false  # Full snow blocks (building material!): melt down to 7 snow layers first
-  ice: false          # Normal ice (NOT packed ice / blue ice): turns into a water source block
+  snow-layers: true   # Snow layers become smaller when melting until they disappear
+  snow-blocks: false  # Full snow blocks melt down to 7 snow layers first
+  ice: false          # Normal ice (NOT packed or blue ice) turns into a water source block
 
   # -----------------------------------------
   # When it melts
   # -----------------------------------------
   min-sky-light: 15                  # Sky light (0-15) required in the block above the snow/ice. 15 = fully open sky
-  daytime-only: true                 # Only melt during the daytime window below
-  daytime-start-tick: 0              # World time tick (0-23999). 0 = sunrise, 6000 = noon, 12000 = sunset
-  daytime-end-tick: 12000            # World time tick (1-24000, exclusive). If start > end the window wraps around midnight
+  daytime-limit: true                # Only melt during the time window below
+  daytime-limit-start-tick: 0        # World time tick (0-23999). 0 = sunrise, 6000 = noon, 12000 = sunset
+  daytime-limit-end-tick: 12000      # World time tick (1-24000, exclusive). If start > end the window wraps around midnight
   melt-during-precipitation: false   # false = nothing melts while it rains, snows or thunders in the world
 
   # -----------------------------------------
   # Where it melts
   # -----------------------------------------
-  # Snow/ice in these biomes NEVER melts (the "snow everywhere" biomes).
-  # Everything else (the "half cold" biomes like taiga, windswept hills, ...) melts.
-  # Use the full biome key. Check the biome at your position with /snowmelt biome
+  # Snow/ice in these biomes does not melt automatically.
   immune-biomes:
     - minecraft:snowy_plains
     - minecraft:ice_spikes
@@ -54,21 +52,17 @@ melting:
   samples-per-chunk: 4    # Random columns checked per chunk per cycle (1-256)
   melt-chance: 0.5        # Chance (0.0-1.0) that a checked column is really processed. Lower = slower melting
 
-  # -----------------------------------------
-  # Compatibility
-  # -----------------------------------------
-  # Fires a BlockFadeEvent before each melt so protection plugins (e.g. WorldGuard) can cancel it.
-  fire-block-fade-event: true
-
 # =========================================
 # Advanced Settings – only modify if you know what you're doing!
 # Misconfiguring these could potentially break the plugin or cause unexpected behavior.
 # =========================================
 
+# Fires a BlockFadeEvent before each melt so protection plugins (e.g. WorldGuard) can cancel it.
+fire-block-fade-event: true
+
 console:
   enable-logging: true
   enable-additional-logging: false # Extra debug logs
 
-# Keep this disabled until your own bStats plugin id is set in SnowMelt.java.
 bstats:
-  enabled: false
+  enabled: true

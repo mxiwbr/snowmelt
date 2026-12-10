@@ -28,6 +28,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.concurrent.CompletableFuture;
 
+import static com.github.mxiwbr.snowmelt.commands.CommandActions.message;
 import static com.github.mxiwbr.snowmelt.utils.ConsoleUtils.log;
 import static com.github.mxiwbr.snowmelt.utils.ConsoleUtils.logCreateIssueMessage;
 
@@ -85,7 +86,7 @@ public class UpdateService {
         HttpClient httpClient = HttpClient.newHttpClient();
         HttpRequest httpRequest = HttpRequest.newBuilder()
                 .uri(URI.create("https://api.modrinth.com/v2/project/snowmelt/version?featured=true&include_changelog=false"))
-                .header("User-Agent", "CaptureBiomes " + SnowMelt.INSTANCE.getPluginMeta().getVersion())
+                .header("User-Agent", "SnowMelt " + SnowMelt.INSTANCE.getPluginMeta().getVersion())
                 .build();
         HttpResponse<String> httpResponse = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
         httpClient.close();
@@ -125,12 +126,8 @@ public class UpdateService {
 
             String version = cachedLatestVersion != null ? cachedLatestVersion : getLatestVersion().get("version_number").getAsString();
 
-            player.sendMessage(Component.text("[CaptureBiomes] ", NamedTextColor.GREEN, TextDecoration.BOLD)
-                    .append(Component.text("There is a newer plugin version available: "
-                                    + version
-                                    + ", you're on: "
-                                    + SnowMelt.INSTANCE.getPluginMeta().getVersion(), NamedTextColor.GREEN)
-                            .decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE)));
+            player.sendMessage(message(
+                    "There is a newer plugin version available: " + version + ", you're on: " + SnowMelt.INSTANCE.getPluginMeta().getVersion(), NamedTextColor.GREEN));
 
         }
         catch (Exception e) {
@@ -158,9 +155,8 @@ public class UpdateService {
 
             }
 
-            player.sendMessage(Component.text("[Capture Biomes] ", NamedTextColor.GREEN, TextDecoration.BOLD)
-                    .append(Component.text("Downloading version " + latestVersion.get("version_number").getAsString() + " of CaptureBiomes (" + updateSizeMB + "MB)...", NamedTextColor.GREEN)
-                            .decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE)));
+            player.sendMessage(message(
+                    "Downloading version " + latestVersion.get("version_number").getAsString() + " of SnowMelt (" + updateSizeMB + "MB)...", NamedTextColor.GREEN));
 
             CompletableFuture.supplyAsync(() -> {
 
@@ -201,20 +197,17 @@ public class UpdateService {
 
                     new File(jarLocation.toURI()).deleteOnExit();
 
-                    player.sendMessage(Component.text("[Capture Biomes] ", NamedTextColor.GREEN, TextDecoration.BOLD)
-                            .append(Component.text("Update successful! " +
-                                            (restart ? "The server will now be restarted automatically." : "Please restart the server to apply it."),
-                                    NamedTextColor.GREEN).decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE)));
+                    player.sendMessage(message(
+                            "Update successful! " +
+                                    (restart ? "The server will now be restarted automatically." : "Please restart the server to apply it."), NamedTextColor.GREEN));
 
                     if (restart) {
-
                         SnowMelt.INSTANCE.getServer().restart();
-
                     }
 
                 } catch (URISyntaxException e) {
 
-                    Component warningMessage = Component.text("[Capture Biomes] ", NamedTextColor.RED, TextDecoration.BOLD)
+                    Component warningMessage = Component.text("[SnowMelt] ", NamedTextColor.RED, TextDecoration.BOLD)
                             .append(Component.text("Warning: The old plugin file ", NamedTextColor.RED)
                                     .decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE))
                             .append(Component.text(fileName, NamedTextColor.YELLOW)
@@ -224,10 +217,8 @@ public class UpdateService {
 
                     // Cancel server restart to avoid potential conflicts
                     if (restart) {
-
                         warningMessage = warningMessage.append(Component.text(" Your scheduled restart was canceled.", NamedTextColor.RED)
                                 .decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE));
-
                     }
 
                     player.sendMessage(warningMessage);
@@ -250,7 +241,7 @@ public class UpdateService {
                 }
 
 
-                Component failureMessage = Component.text("[Capture Biomes] ", NamedTextColor.RED, TextDecoration.BOLD)
+                Component failureMessage = Component.text("[SnowMelt] ", NamedTextColor.RED, TextDecoration.BOLD)
                         .append(Component.text("The plugin update failed. Please check the server logs for more detailed information.", NamedTextColor.RED)
                                 .decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE));
 
@@ -273,7 +264,7 @@ public class UpdateService {
         }
         catch (Exception e) {
 
-            player.sendMessage(Component.text("[Capture Biomes] ", NamedTextColor.RED, TextDecoration.BOLD)
+            player.sendMessage(Component.text("[SnowMelt] ", NamedTextColor.RED, TextDecoration.BOLD)
                     .append(Component.text("The plugin update failed. Please check the server logs for more detailed information.", NamedTextColor.RED)
                             .decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE)));
 
