@@ -1,7 +1,6 @@
 package com.github.mxiwbr.snowmelt.services;
 
 import com.github.mxiwbr.snowmelt.SnowMelt;
-import com.github.mxiwbr.snowmelt.config.Config;
 import com.github.mxiwbr.snowmelt.utils.ConsoleUtils;
 import com.github.mxiwbr.snowmelt.utils.MeltUtils;
 import org.bukkit.Bukkit;
@@ -78,9 +77,7 @@ public final class MeltService {
      */
     private static void runCycle() {
 
-        final Config config = SnowMelt.CONFIG;
-
-        if (!config.isPluginEnabled()) {
+        if (!SnowMelt.CONFIG.isPluginEnabled()) {
             return;
         }
 
@@ -105,21 +102,19 @@ public final class MeltService {
      */
     private static boolean isWorldEligible(World world) {
 
-        final Config config = SnowMelt.CONFIG;
-
         if (world.getEnvironment() != World.Environment.NORMAL) {
             return false;
         }
 
-        if (config.getDisabledWorlds().contains(world.getName())) {
+        if (SnowMelt.CONFIG.getDisabledWorlds().contains(world.getName())) {
             return false;
         }
 
-        if (config.isDaytimeOnly() && !MeltUtils.isWithinTimeWindow(world.getTime(), config.getDaytimeStartTick(), config.getDaytimeEndTick())) {
+        if (!MeltUtils.isWithinTimeWindow(world.getTime())) {
             return false;
         }
 
-        if (!config.isMeltDuringPrecipitation() && (world.hasStorm() || world.isThundering())) {
+        if (!SnowMelt.CONFIG.isMeltDuringPrecipitation() && (world.hasStorm() || world.isThundering())) {
             return false;
         }
 
@@ -133,20 +128,18 @@ public final class MeltService {
      */
     private static int processWorld(World world) {
 
-        final Config config = SnowMelt.CONFIG;
-
         final List<Player> players = world.getPlayers();
 
         if (players.isEmpty()) {
             return 0;
         }
 
-        final int radius = config.getChunkRadius();
+        final int radius = SnowMelt.CONFIG.getChunkRadius();
         final Set<Long> chunks = getChunks(radius, players);
 
         final ThreadLocalRandom random = ThreadLocalRandom.current();
-        final int samples = config.getSamplesPerChunk();
-        final double chance = config.getMeltChance();
+        final int samples = SnowMelt.CONFIG.getSamplesPerChunk();
+        final double chance = SnowMelt.CONFIG.getMeltChance();
         int melted = 0;
 
         for (long packedChunk : chunks) {
@@ -223,8 +216,6 @@ public final class MeltService {
      */
     private static boolean tryMeltColumn(World world, int x, int z) {
 
-        final Config config = SnowMelt.CONFIG;
-
         final Block top = findTopBlock(world, x, z);
 
         if (top == null) {
@@ -239,12 +230,12 @@ public final class MeltService {
         }
 
         // Check sky light above
-        if (top.getRelative(BlockFace.UP).getLightFromSky() < config.getMinSkyLight()) {
+        if (top.getRelative(BlockFace.UP).getLightFromSky() < SnowMelt.CONFIG.getMinSkyLight()) {
             return false;
         }
 
         // Check biome melting immunity
-        if (config.getImmuneBiomes().contains(biomeKeyAt(world, x, top.getY(), z))) {
+        if (SnowMelt.CONFIG.getImmuneBiomes().contains(biomeKeyAt(world, x, top.getY(), z))) {
             return false;
         }
 
@@ -302,12 +293,10 @@ public final class MeltService {
      */
     private static boolean isBlockTypeMeltingEnabled(FusibleBlock blockType) {
 
-        final Config config = SnowMelt.CONFIG;
-
         return switch (blockType) {
-            case SNOW_LAYER -> config.isMeltSnowLayers();
-            case SNOW_BLOCK -> config.isMeltSnowBlocks();
-            case ICE -> config.isMeltIce();
+            case SNOW_LAYER -> SnowMelt.CONFIG.isMeltSnowLayers();
+            case SNOW_BLOCK -> SnowMelt.CONFIG.isMeltSnowBlocks();
+            case ICE -> SnowMelt.CONFIG.isMeltIce();
         };
 
     }
@@ -320,7 +309,6 @@ public final class MeltService {
     private static boolean melt(Block block, FusibleBlock kind) {
 
         final BlockState newState = block.getState();
-        final Config config = SnowMelt.CONFIG;
 
         switch (kind) {
 
@@ -350,7 +338,7 @@ public final class MeltService {
 
         }
 
-        if (config.isFireBlockFadeEvent()) {
+        if (SnowMelt.CONFIG.isFireBlockFadeEvent()) {
 
             final BlockFadeEvent event = new BlockFadeEvent(block, newState);
             Bukkit.getPluginManager().callEvent(event);

@@ -52,7 +52,7 @@ public class ConsoleUtils {
      */
     public static void logCreateIssueMessage(LogType type) {
 
-        log("If you think that this is a bug, please create a GitHub issue: https://github.com/mxiwbr/capture-biomes/issues", type);
+        log("If you think that this is a bug, please create a GitHub issue: https://github.com/mxiwbr/snowmelt/issues", type);
 
     }
 

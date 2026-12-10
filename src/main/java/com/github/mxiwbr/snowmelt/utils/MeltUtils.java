@@ -1,27 +1,26 @@
 package com.github.mxiwbr.snowmelt.utils;
 
+import com.github.mxiwbr.snowmelt.SnowMelt;
+
 public final class MeltUtils {
 
     public static final int TICKS_PER_DAY = 24000;
 
     /**
-     * Checks whether a world time is inside a daytime window.
+     * Checks whether a world time is inside the configured time window (only day or all the time).
      * If start > end, the window wraps around midnight
      * @param worldTime the world time in ticks (any value, it is reduced to one day)
-     * @param start first tick of the window (inclusive)
-     * @param end first tick after the window (exclusive)
      * @return true if the time is inside the window
      */
-    public static boolean isWithinTimeWindow(long worldTime, int start, int end) {
+    public static boolean isWithinTimeWindow(long worldTime) {
 
         final long time = Math.floorMod(worldTime, (long) TICKS_PER_DAY);
 
-        if (start < end) {
-            return time >= start && time < end;
+        if (!SnowMelt.CONFIG.isMeltAtNight() && time >= 12000) {
+            return false;
         }
 
-        // window wraps around midnight
-        return time >= start || time < end;
+        return true;
 
     }
 

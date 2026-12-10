@@ -8,18 +8,18 @@
 [![License](https://img.shields.io/badge/License-GPLv3-lightgrey)](https://www.gnu.org/licenses/gpl-3.0.en.html#license-text)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Yes-brightgreen)](https://opensource.org/)
 [![Modrinth](https://img.shields.io/badge/Available%20on-Modrinth-00AF5C?logo=modrinth)](https://modrinth.com/project/snowmelt)
+[![Available on GitHub](https://img.shields.io/badge/Available_on-GitHub-181717?logo=github&logoColor=white)](https://github.com/mxiwbr/snowmelt)
 
-In vanilla Minecraft, snow layers only melt next to bright light sources (block light level 12 or more), never in sunlight.
-SnowMelt lets snow (and optionally ice) melt during the day in configurable biomes.
-
+In vanilla Minecraft, snow layers only melt next to bright light sources like torches.
+SnowMelt takes a more realistic approach and lets snow layers (and optionally snow blocks as well as ice) melt during the day in configurable biomes. By default, frozen biomes are immune.
 
 ## Features
 
-* Snow layers melt one layer at a time in daylight (no rain, open sky)
-* Frozen biomes (snowy plains, ice spikes, snowy taiga, peaks, ...) are immune (configurable)
-* Melting of snow layers, snow blocks and ice can each be switched off separately
-* Only works on loaded chunks around online players, with configurable speed
-* Compatible with plugins like WorldGuard
+❄ Snow layers melt one layer at a time in daylight (open sky with clear weather)  
+❄ Frozen biomes (snowy plains, ice spikes, snowy taiga, peaks, ...) are immune (configurable)  
+❄ Melting of snow layers, snow blocks and ice can each be switched off separately  
+❄ Only works on loaded chunks around online players, with configurable speed  
+❄ Compatible with plugins like WorldGuard
 
 ## Installation
 
@@ -35,6 +35,7 @@ SnowMelt lets snow (and optionally ice) melt during the day in configurable biom
 | `/snowmelt disable`        | Disables the plugin.                                                           | OP         |
 | `/snowmelt enable`         | Enables the plugin.                                                            | OP         |
 | `/snowmelt version`        | Shows the current plugin version in the ingame chat and checks for updates.    | OP         |
+| `/snowmelt update`        | Updates the plugin if a new version is available.<br/>The optional parameter 'restart' can be used to automatically restart the server afterwards.   | OP         |
 | `/snowmelt reloadconfig`   | Reloads the plugin's configuration (`config.yml`).                             | OP         |
 | `/snowmelt resetconfig`    | Resets the plugin's configuration (`config.yml`) and automatically reloads it. | OP         |
 | `/snowmelt help`           | Shows this command overview in the ingame chat.                                | OP   |
@@ -62,25 +63,21 @@ melting:
   # What is allowed to melt
   # Only the topmost block of a column that is open to the sky is ever affected.
   # -----------------------------------------
-  snow-layers: true   # Snow layers (the thin snow that accumulates on roofs/ground): lose one layer per melt, the last layer disappears
-  snow-blocks: false  # Full snow blocks (building material!): melt down to 7 snow layers first
-  ice: false          # Normal ice (NOT packed ice / blue ice): turns into a water source block
+  snow-layers: true   # Snow layers become smaller when melting until they disappear
+  snow-blocks: false  # Full snow blocks melt down to 7 snow layers first
+  ice: false          # Normal ice (NOT packed or blue ice) turns into a water source block
 
   # -----------------------------------------
   # When it melts
   # -----------------------------------------
   min-sky-light: 15                  # Sky light (0-15) required in the block above the snow/ice. 15 = fully open sky
-  daytime-only: true                 # Only melt during the daytime window below
-  daytime-start-tick: 0              # World time tick (0-23999). 0 = sunrise, 6000 = noon, 12000 = sunset
-  daytime-end-tick: 12000            # World time tick (1-24000, exclusive). If start > end the window wraps around midnight
+  melt-at-night: false               # false = nothing melts at night (world time 12000-23999)
   melt-during-precipitation: false   # false = nothing melts while it rains, snows or thunders in the world
 
   # -----------------------------------------
   # Where it melts
   # -----------------------------------------
-  # Snow/ice in these biomes NEVER melts (the "snow everywhere" biomes).
-  # Everything else (the "half cold" biomes like taiga, windswept hills, ...) melts.
-  # Use the full biome key. Check the biome at your position with /snowmelt biome
+  # Snow/ice in these biomes does not melt automatically.
   immune-biomes:
     - minecraft:snowy_plains
     - minecraft:ice_spikes
@@ -101,36 +98,40 @@ melting:
   # Speed & performance
   # The plugin only works on loaded chunks around online players.
   # -----------------------------------------
-  interval-ticks: 20      # How often a melting cycle runs (20 ticks = 1 second)
+  interval-ticks: 40      # How often a melting cycle runs (20 ticks = 1 second)
   chunk-radius: 8         # Chunks around each player that are processed (1-32)
   samples-per-chunk: 4    # Random columns checked per chunk per cycle (1-256)
-  melt-chance: 0.5        # Chance (0.0-1.0) that a checked column is really processed. Lower = slower melting
-
-  # -----------------------------------------
-  # Compatibility
-  # -----------------------------------------
-  # Fires a BlockFadeEvent before each melt so protection plugins (e.g. WorldGuard) can cancel it.
-  fire-block-fade-event: true
+  melt-chance: 0.25       # Chance (0.0-1.0) that a checked column is really processed. Lower = slower melting
 
 # =========================================
 # Advanced Settings – only modify if you know what you're doing!
 # Misconfiguring these could potentially break the plugin or cause unexpected behavior.
 # =========================================
 
+# Fires a BlockFadeEvent before each melt so protection plugins (e.g. WorldGuard) can cancel it.
+fire-block-fade-event: true
+
 console:
   enable-logging: true
   enable-additional-logging: false # Extra debug logs
 
-# Keep this disabled until your own bStats plugin id is set in SnowMelt.java.
 bstats:
-  enabled: false
-
+  enabled: true
 ```
 
 #### Resetting the config
 
 In order to reset the plugin's config to its default values, either use the `/snowmelt resetconfig` command or delete the
 `config.yml` file in the plugin's folder and restart the server.
+
+## Tip: Pair it with CaptureBiomes
+
+SnowMelt works great together with [CaptureBiomes](https://modrinth.com/plugin/capture-biomes), for realistic seasons:
+
+* **Winter:** Release a frozen biome (e.g. `snowy_plains` or `snowy_taiga`) over your build. The snow stays all day.
+* **Summer:** Release a half-cold biome (e.g. `taiga`) again. Snow only falls at higher altitudes (e.g. on tall builds) and starts to melt in daylight.
+
+Check which biome is active at your position with `/biome`.
 
 ## Help
 

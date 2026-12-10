@@ -2,7 +2,6 @@ package com.github.mxiwbr.snowmelt.services;
 
 import com.github.mxiwbr.snowmelt.SnowMelt;
 import com.google.gson.JsonArray;
-import com.github.mxiwbr.snowmelt.SnowMelt;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.github.mxiwbr.snowmelt.exceptions.UpdateException;
@@ -10,6 +9,8 @@ import com.github.mxiwbr.snowmelt.utils.ConsoleUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.io.File;
@@ -138,7 +139,7 @@ public class UpdateService {
 
     }
 
-    public static void update(Player player, boolean restart) {
+    public static void update(CommandSender sender, boolean restart) {
 
         try {
 
@@ -155,7 +156,7 @@ public class UpdateService {
 
             }
 
-            player.sendMessage(message(
+            sender.sendMessage(message(
                     "Downloading version " + latestVersion.get("version_number").getAsString() + " of SnowMelt (" + updateSizeMB + "MB)...", NamedTextColor.GREEN));
 
             CompletableFuture.supplyAsync(() -> {
@@ -197,12 +198,15 @@ public class UpdateService {
 
                     new File(jarLocation.toURI()).deleteOnExit();
 
-                    player.sendMessage(message(
+                    sender.sendMessage(message(
                             "Update successful! " +
                                     (restart ? "The server will now be restarted automatically." : "Please restart the server to apply it."), NamedTextColor.GREEN));
 
                     if (restart) {
-                        SnowMelt.INSTANCE.getServer().restart();
+                        // wait 5 secs before restart
+                        Bukkit.getScheduler().runTaskLater(SnowMelt.INSTANCE, () -> {
+                            SnowMelt.INSTANCE.getServer().restart();
+                        }, 100L);
                     }
 
                 } catch (URISyntaxException e) {
@@ -221,7 +225,7 @@ public class UpdateService {
                                 .decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE));
                     }
 
-                    player.sendMessage(warningMessage);
+                    sender.sendMessage(warningMessage);
 
                 }
 
@@ -253,9 +257,9 @@ public class UpdateService {
 
                 }
 
-                player.sendMessage(failureMessage);
+                sender.sendMessage(failureMessage);
 
-                log("A plugin update triggered by " + player.getName() + " failed: " + cause.getMessage(), ConsoleUtils.LogType.SEVERE);
+                log("A plugin update triggered by " + sender.getName() + " failed: " + cause.getMessage(), ConsoleUtils.LogType.SEVERE);
 
                 return null;
 
@@ -264,11 +268,11 @@ public class UpdateService {
         }
         catch (Exception e) {
 
-            player.sendMessage(Component.text("[SnowMelt] ", NamedTextColor.RED, TextDecoration.BOLD)
+            sender.sendMessage(Component.text("[SnowMelt] ", NamedTextColor.RED, TextDecoration.BOLD)
                     .append(Component.text("The plugin update failed. Please check the server logs for more detailed information.", NamedTextColor.RED)
                             .decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE)));
 
-            log("A plugin update triggered by " + player.getName() + " failed: " + e.getMessage(), ConsoleUtils.LogType.SEVERE);
+            log("A plugin update triggered by " + sender.getName() + " failed: " + e.getMessage(), ConsoleUtils.LogType.SEVERE);
 
         }
     }

@@ -3,7 +3,6 @@ package com.github.mxiwbr.snowmelt.config;
 import com.github.mxiwbr.snowmelt.SnowMelt;
 import com.github.mxiwbr.snowmelt.exceptions.ConfigLoadingException;
 import com.github.mxiwbr.snowmelt.utils.BiomeUtils;
-import com.github.mxiwbr.snowmelt.utils.MeltUtils;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.NamespacedKey;
@@ -33,9 +32,7 @@ public class Config {
     private boolean meltIce;
 
     private int minSkyLight;
-    private boolean daytimeOnly;
-    private int daytimeStartTick;
-    private int daytimeEndTick;
+    private boolean meltAtNight;
     private boolean meltDuringPrecipitation;
 
     private boolean fireBlockFadeEvent;
@@ -93,12 +90,7 @@ public class Config {
         this.meltIce = readBoolean(config, "melting.ice");
 
         this.minSkyLight = readInt(config, "melting.min-sky-light", 0, 15);
-        this.daytimeOnly = readBoolean(config, "melting.daytime-limit");
-        this.daytimeStartTick = readInt(config, "melting.daytime-limit-start-tick", 0, MeltUtils.TICKS_PER_DAY - 1);
-        this.daytimeEndTick = readInt(config, "melting.daytime-limit-end-tick", 1, MeltUtils.TICKS_PER_DAY);
-        if (this.daytimeStartTick == this.daytimeEndTick) {
-            throw new ConfigLoadingException("Error when loading melting.daytime-limit-start-tick / melting.daytime-limit-end-tick. Start and end must not be equal.");
-        }
+        this.meltAtNight = readBoolean(config, "melting.melt-at-night");
         this.meltDuringPrecipitation = readBoolean(config, "melting.melt-during-precipitation");
 
         this.fireBlockFadeEvent = readBoolean(config, "fire-block-fade-event");

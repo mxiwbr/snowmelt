@@ -2,7 +2,7 @@ name: SnowMelt
 description: A PaperMC plugin that lets snow melt in specific biomes.
 author: mxiwbr
 website: https://github.com/mxiwbr/snowmelt
-version: '1.0.0'
+version: '1.0.0-beta.1'
 main: com.github.mxiwbr.snowmelt.SnowMelt
 # Plugin works in 26.3 and newer versions
 api-version: '26.3'

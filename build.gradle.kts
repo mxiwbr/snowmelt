@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.github.mxiwbr"
-version = "1.0.0"
+version = "1.0.0-beta.1"
 
 repositories {
     mavenCentral()
@@ -24,7 +24,7 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
 
     // string utilities
-    implementation("org.apache.commons:commons-text:1.13.1")
+    implementation("org.apache.commons:commons-text:1.15.0")
 
     // Lombok
     compileOnly("org.projectlombok:lombok:1.18.46")

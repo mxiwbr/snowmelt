@@ -108,6 +108,38 @@ public class CommandActions {
     }
 
     /**
+     * Actions of the /snowmelt update command
+     * @param restart Whether the server should be restarted automatically after installing the update
+     */
+    public static void commandUpdatePlugin(CommandSender sender, boolean restart) {
+
+        try {
+
+            SnowMelt.newVersionAvailable = UpdateService.checkForUpdates();
+
+            if (!SnowMelt.newVersionAvailable) {
+
+                sender.sendMessage(message("There are no updates available - you're up-to-date!", NamedTextColor.GRAY));
+
+                return;
+
+            }
+
+            UpdateService.update(sender, restart);
+
+        } catch (Exception e) {
+
+            sender.sendMessage(Component.text("Something went wrong while executing the command ", NamedTextColor.RED)
+                    .append(Component.text("/snowmelt update", NamedTextColor.YELLOW))
+                    .append(Component.text(". Please check the server logs for more detailed information.", NamedTextColor.RED)));
+
+            log("Failed to execute /snowmelt update for player " + sender.getName() + ": " + e.getMessage(), ConsoleUtils.LogType.SEVERE);
+
+        }
+
+    }
+
+    /**
      * Actions of the enable command: Enables the plugin
      */
     public static void commandEnable(CommandSender sender) {

@@ -18,9 +18,7 @@ melting:
   # When it melts
   # -----------------------------------------
   min-sky-light: 15                  # Sky light (0-15) required in the block above the snow/ice. 15 = fully open sky
-  daytime-limit: true                # Only melt during the time window below
-  daytime-limit-start-tick: 0        # World time tick (0-23999). 0 = sunrise, 6000 = noon, 12000 = sunset
-  daytime-limit-end-tick: 12000      # World time tick (1-24000, exclusive). If start > end the window wraps around midnight
+  melt-at-night: false               # false = nothing melts at night (world time 12000-23999)
   melt-during-precipitation: false   # false = nothing melts while it rains, snows or thunders in the world
 
   # -----------------------------------------
@@ -47,10 +45,10 @@ melting:
   # Speed & performance
   # The plugin only works on loaded chunks around online players.
   # -----------------------------------------
-  interval-ticks: 20      # How often a melting cycle runs (20 ticks = 1 second)
+  interval-ticks: 40      # How often a melting cycle runs (20 ticks = 1 second)
   chunk-radius: 8         # Chunks around each player that are processed (1-32)
   samples-per-chunk: 4    # Random columns checked per chunk per cycle (1-256)
-  melt-chance: 0.5        # Chance (0.0-1.0) that a checked column is really processed. Lower = slower melting
+  melt-chance: 0.25       # Chance (0.0-1.0) that a checked column is really processed. Lower = slower melting
 
 # =========================================
 # Advanced Settings – only modify if you know what you're doing!

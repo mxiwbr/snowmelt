@@ -1,6 +1,7 @@
 package com.github.mxiwbr.snowmelt;
 
 import com.github.mxiwbr.snowmelt.config.Config;
+import com.github.mxiwbr.snowmelt.listeners.EntityListener;
 import com.github.mxiwbr.snowmelt.registries.CommandRegistry;
 import com.github.mxiwbr.snowmelt.services.MeltService;
 import com.github.mxiwbr.snowmelt.services.UpdateService;
@@ -62,6 +63,9 @@ public final class SnowMelt extends JavaPlugin {
         }
 
         newVersionAvailable = UpdateService.checkForUpdates();
+
+        // Register EntityListener
+        getServer().getPluginManager().registerEvents(new EntityListener(), this);
 
         CommandRegistry.registerCommands();
 

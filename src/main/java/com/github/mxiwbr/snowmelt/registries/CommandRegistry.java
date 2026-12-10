@@ -28,7 +28,7 @@ public class CommandRegistry {
 
             rootCommand.then(Commands.literal("disable")
                     // require operator permission
-                    .requires(src -> src.getSender() instanceof Player player && player.isOp())
+                    .requires(src -> src.getSender().isOp())
                     .executes(ctx -> {
 
                         CommandActions.commandDisable(ctx.getSource().getSender());
@@ -38,7 +38,7 @@ public class CommandRegistry {
 
             rootCommand.then(Commands.literal("enable")
                     // require operator permission
-                    .requires(src -> src.getSender() instanceof Player player && player.isOp())
+                    .requires(src -> src.getSender().isOp())
                     .executes(ctx -> {
 
                         CommandActions.commandEnable(ctx.getSource().getSender());
@@ -65,6 +65,22 @@ public class CommandRegistry {
                         return 1;
 
                     }));
+
+            // Updates the plugin and restarts the server (only if the user prompted the restart)
+            rootCommand.then(Commands.literal("update")
+                    // require operator permission
+                    .requires(src -> src.getSender().isOp())
+                    .executes(ctx -> {
+                        CommandActions.commandUpdatePlugin(ctx.getSource().getSender(), false);
+                        return 1;
+                    })
+                    .then(Commands.literal("restart")
+                            .executes(ctx -> {
+                                CommandActions.commandUpdatePlugin(ctx.getSource().getSender(), true);
+                                return 1;
+                            })
+                    )
+            );
 
             // Reloads the plugin's config
             rootCommand.then(Commands.literal("reloadconfig")
@@ -99,6 +115,7 @@ public class CommandRegistry {
                     .executes(ctx -> {
 
                         if (!(ctx.getSource().getSender() instanceof Player player)) {
+                            ctx.getSource().getSender().sendMessage("This command cannot be used in the server console.");
                             return 0;
                         }
 
