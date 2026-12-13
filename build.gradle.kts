@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.github.mxiwbr"
-version = "1.0.0-beta.1"
+version = "1.0.0"
 
 repositories {
     mavenCentral()
